@@ -38,17 +38,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #EDC36F;outline-offset:3p
 .mbar{display:none}
 @media (max-width:720px){
  .hdr nav a.t{display:none}
+ .hdr nav a.t[href="prices.html"]{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 13px;border:2px solid #05213A;border-radius:8px;font-weight:700;font-size:17px}
  .hdr-brand img{width:56px}
  .hdr-in{padding:10px 16px}
- .hdr-brand span{font-size:24px}
+ .hdr-brand span{font-size:22px}
  .hdr nav a.cta{display:none}
- .hdr-in{justify-content:center}
+ .hdr-in{justify-content:space-between}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#05213A;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
  .mbar a.q{flex:1.6}
  .mbar a{font-family:Barlow,system-ui,-apple-system,'Segoe UI',sans-serif;flex:1;text-align:center;padding:13px 10px;border-radius:8px;font-weight:700;text-decoration:none;font-size:17px}
  body{padding-bottom:76px}
 }
-@media (max-width:380px){.hdr-brand span{font-size:21px}.hdr-brand img{width:50px}}
+@media (max-width:380px){.hdr-brand span{font-size:20px}.hdr-brand img{width:48px}}
+@media (max-width:340px){.hdr-brand span{font-size:17px}.hdr-brand img{width:42px}}
 </style>
 </head>
 <body>
