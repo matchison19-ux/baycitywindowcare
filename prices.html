@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.png">
 <meta property="og:title" content="Window cleaning prices | Bay City Window Care">
 <meta property="og:description" content="Window cleaning prices by house size for single-storey homes in Greater Geelong, Golden Plains and the Bellarine. A 3 bedroom home is from $300.">
-<meta property="og:image" content="https://www.baycitywindowcare.com.au/share.png">
+<meta property="og:image" content="https://www.baycitywindowcare.com.au/share-michael.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.baycitywindowcare.com.au/prices.html">
@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#FBFBFA}
 a{color:#05213A}a:hover{color:#0B3A63}
 a:focus-visible,summary:focus-visible{outline:3px solid #EDC36F;outline-offset:3px}
@@ -34,10 +35,16 @@ summary{cursor:pointer}
 .hdr nav{display:flex;align-items:center;gap:20px}
 .hdr nav a.t{color:#05213A;font-weight:600;text-decoration:none;padding:10px 2px}
 .hdr nav a.cta{background:#05213A;color:#FBF3DC;padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hdr nav{flex-shrink:0}
 .mbar{display:none}
+.p-m{display:none}
+.p-d{flex:0 1 400px;min-width:0;width:100%;height:auto;border-radius:10px;display:block}
 @media (max-width:720px){
  .hdr nav a.t{display:none}
  .hdr nav a.t[href="prices.html"]{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 13px;border:2px solid #05213A;border-radius:8px;font-weight:700;font-size:17px}
+ .hdr-brand span{white-space:normal}
+ .p-d{display:none}
+ .p-m{display:block;width:100%;height:auto;border-radius:10px}
  .hdr-brand img{width:56px}
  .hdr-in{padding:10px 16px}
  .hdr-brand span{font-size:22px}
@@ -67,9 +74,12 @@ summary{cursor:pointer}
 </header>
 
 <section style="background: #05213A; color: #FBF3DC">
-<div style="max-width: 1120px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 20px; display: flex; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 700; font-size: clamp(42px, 5.5vw, 66px); line-height: 1">Prices and what's included</h1>
 <p style="margin: 0; font-size: 21px; color: #C9D8E5; max-width: 34em">Starting prices for single-storey homes, inside and out. Outside only is less. I confirm your exact price with you before any work starts.</p>
+</div>
+<img class="p-d" src="img/michael-smile.jpg" alt="Michael squeegeeing a window, seen from inside" width="960" height="640">
 </div>
 </section>
 
@@ -155,6 +165,7 @@ summary{cursor:pointer}
 <section style="background: #05213A; color: #FBF3DC">
 <div style="max-width: 1120px; margin: 0 auto; padding: 72px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px">
+<img class="p-m" src="img/michael-smile.jpg" loading="lazy" alt="Michael squeegeeing a window, seen from inside" width="960" height="640" style="margin-bottom: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', Barlow, sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05">Know your price in minutes</h2>
 <p style="margin: 0; color: #C9D8E5; font-size: 20px">Free, with no obligation.</p>
 </div>
