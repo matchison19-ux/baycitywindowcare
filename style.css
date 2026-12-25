@@ -155,9 +155,14 @@ details p{padding:0 48px 26px 0;color:var(--soft);font-size:19px}
 .end h2{max-width:6.4em;font-size:clamp(50px,7vw,108px);line-height:.92}
 .end p{font-size:21px;max-width:24em;color:#DCE8F1}.end .note{font-size:17px}
 
-footer{background:#031829;color:#C9D8E5;font-size:17px;padding:48px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px}
-footer a{display:inline-block;padding:4px 0}
+footer{background:#031829;color:#C9D8E5;font-size:17px;line-height:1.4;padding:56px 0 32px}
+footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:32px 72px;align-items:start}
+footer p{margin:0}footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
+.ft-brand{display:flex;gap:16px;align-items:center}.ft-brand img{width:68px;height:68px;padding:5px;background:#fff;border-radius:10px;flex:none}
+.ft-brand b{display:block;color:#fff;font-size:19px;line-height:1.2;margin-bottom:4px}.ft-brand span{display:block}
+.ft-contact,.ft-links{display:flex;flex-direction:column;align-items:flex-start}.ft-contact a,.ft-links a{padding:6px 0}
+.ft-contact .ft-tel{color:var(--gold);font-weight:700;font-size:22px;line-height:1.2}
+.ft-copy{grid-column:1/-1;border-top:1px solid #1D3B53;padding-top:20px;font-size:15px;color:#9DB3C5}
 .mbar{display:none}
 
 body[data-view=quote] .top .btn{visibility:hidden}
@@ -306,7 +311,9 @@ input:focus-visible{outline-color:var(--navy)}
  .end::after{background:linear-gradient(180deg,rgba(5,33,58,0) 34svh,var(--navy) 62svh)}
  .end-in{min-height:0;padding-block:0 64px;margin-top:-60px}
  .end .btn{flex:1 1 auto}
- footer{padding-bottom:120px}
+ footer{padding:40px 0 calc(104px + env(safe-area-inset-bottom))}footer .wrap{grid-template-columns:1fr;gap:24px}
+ .ft-contact a{padding:8px 0}.ft-links{flex-flow:row wrap;gap:0 28px;border-top:1px solid #1D3B53;padding-top:14px}.ft-links a{padding:11px 0}
+ .ft-copy{padding-top:18px}
  .mbar{position:fixed;inset:auto 0 0;z-index:21;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
  .mbar.on{transform:none}
  .mbar a{flex:1;display:grid;place-items:center;min-height:52px;border-radius:8px;border:2px solid #3B5874;color:#fff;font-weight:700;text-decoration:none}
