@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.baycitywindowcare.com.au/quote.html">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <noscript><style>.soap,.edge{display:none}</style></noscript>
 </head>
 <body data-view="quote">
@@ -42,10 +42,12 @@
     <form id="qf" novalidate>
       <div class="card">
         <fieldset><legend>Bedrooms</legend><div class="pick six" id="p-beds"><label><input type="radio" name="qb" id="qb-1" value="1"><span>1</span></label><label><input type="radio" name="qb" id="qb-2" value="2"><span>2</span></label><label><input type="radio" name="qb" id="qb-3" value="3"><span>3</span></label><label><input type="radio" name="qb" id="qb-4" value="4"><span>4</span></label><label><input type="radio" name="qb" id="qb-5" value="5"><span>5</span></label><label><input type="radio" name="qb" id="qb-6" value="6"><span>6+</span></label></div></fieldset>
-        <div class="fld"><label for="q-sub">Suburb</label><input id="q-sub" list="subs" autocomplete="address-level2" placeholder="e.g. Highton"><datalist id="subs"><option value="Geelong"><option value="Geelong West"><option value="Newtown"><option value="Belmont"><option value="Highton"><option value="Grovedale"><option value="Waurn Ponds"><option value="Armstrong Creek"><option value="Charlemont"><option value="Lara"><option value="Leopold"><option value="Ocean Grove"><option value="Barwon Heads"><option value="Drysdale"><option value="Clifton Springs"><option value="Portarlington"><option value="St Leonards"><option value="Queenscliff"><option value="Bannockburn"><option value="Batesford"><option value="Inverleigh"><option value="Teesdale"><option value="Lethbridge"></datalist></div>
         <fieldset><legend>What to clean</legend><div class="pick three"><label><input type="radio" name="qs" id="qs-both" value="both" checked><span>Both</span></label><label><input type="radio" name="qs" id="qs-out" value="out"><span>Outside</span></label><label><input type="radio" name="qs" id="qs-ins" value="ins"><span>Inside</span></label></div></fieldset>
         <fieldset><legend>Anything extra?</legend><div class="pick two"><label><input type="checkbox" id="q-big"><span>2nd living area</span></label><label><input type="checkbox" id="q-pool"><span>Pool fence</span></label><label class="wide"><input type="checkbox" id="q-reg"><span>Regular cleans</span></label></div>
           <div class="pans" id="q-pans" hidden><label for="q-pan">Roughly how many panels?</label><input id="q-pan" type="number" inputmode="numeric" min="1" max="99" value="12"></div></fieldset>
+        <div class="duo"><div class="fld"><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Sam" required></div>
+          <div class="fld"><label for="q-sub">Suburb</label><input id="q-sub" list="subs" autocomplete="address-level2" placeholder="e.g. Highton"><datalist id="subs"><option value="Geelong"><option value="Geelong West"><option value="Newtown"><option value="Belmont"><option value="Highton"><option value="Grovedale"><option value="Waurn Ponds"><option value="Armstrong Creek"><option value="Charlemont"><option value="Lara"><option value="Leopold"><option value="Ocean Grove"><option value="Barwon Heads"><option value="Drysdale"><option value="Clifton Springs"><option value="Portarlington"><option value="St Leonards"><option value="Queenscliff"><option value="Bannockburn"><option value="Batesford"><option value="Inverleigh"><option value="Teesdale"><option value="Lethbridge"></datalist></div></div>
+        <div class="fld"><label for="q-email">Email <small>so I can send your quote</small></label><input id="q-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="e.g. sam@email.com"></div>
       </div>
       <div class="est" aria-live="polite"><strong id="est">Tap your bedrooms</strong><span id="estn">to see a price.</span></div>
       <p class="err" id="qerr" role="alert"></p>
@@ -85,6 +87,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/site.js"></script>
-<script src="js/pages.js"></script>
+<script src="js/pages.js?v=2"></script>
 </body>
 </html>

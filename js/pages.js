@@ -27,22 +27,23 @@ const quote = !$('#qf') ? {
 } : (() => {
   const v = n => $(`[name=${n}]:checked`)?.value || '', err = $('#qerr'), n = { p: 0 };
   const text = () => { const home = Q.beds === '1' ? 'unit or 1 bedroom home' : `${Q.beds === '6' ? '6+' : Q.beds} bedroom single-storey home`;
-    return `Hi Michael, can I please get a quote for my ${home} in ${Q.sub}? I'd like ${{ both: 'the inside and outside', out: 'just the outside', ins: 'just the inside' }[Q.side]} cleaned.${Q.big ? " It has a second living area." : ''}${Q.pool ? ` Also about ${Q.pan} glass pool fence panel${Q.pan === 1 ? '' : 's'}.` : ''}${Q.reg ? " I'm interested in regular cleans too." : ''} Thanks!`; };
+    return `Hi Michael, it's ${Q.name}. Can I please get a quote for my ${home} in ${Q.sub}? I'd like ${{ both: 'the inside and outside', out: 'just the outside', ins: 'just the inside' }[Q.side]} cleaned.${Q.big ? " It has a second living area." : ''}${Q.pool ? ` Also about ${Q.pan} glass pool fence panel${Q.pan === 1 ? '' : 's'}.` : ''}${Q.reg ? " I'm interested in regular cleans too." : ''}${Q.email ? ` My email is ${Q.email}` : ''}\n\nThanks, ${Q.name}`; };
+  const mailOk = () => !Q.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(Q.email);
   const show = () => {
     const p = PR[Q.beds], both = Q.side === 'both', out3 = Q.side === 'out' && Q.beds === '3' && !Q.big && !Q.pool;
     const val = p && both ? p + (Q.big ? 50 : 0) + (Q.pool ? Q.pan * 10 : 0) : out3 ? 180 : 0, big = $('#est'), pre = both && (Q.big || Q.pool) ? 'Around $' : 'From $';
     gsap.killTweensOf(n);
     if (val) { gsap.to(n, { p: val, duration: calm ? 0 : .5, ease: 'power3.out', onUpdate: () => big.textContent = pre + Math.round(n.p), onComplete: () => big.textContent = pre + val }); $('#estn').textContent = 'Final price on the day.'; }
     else { n.p = 0; big.textContent = Q.beds ? "I'll send a quote" : 'Tap your bedrooms'; $('#estn').textContent = Q.beds ? 'within 24 hours.' : 'to see a price.'; }
-    $('#q-pans').hidden = !Q.pool; if (Q.beds && Q.sub) err.textContent = '';
-    $('#r-sms').href = 'sms:0419460386?&body=' + encodeURIComponent(text()); $$('.j-mail').forEach(m => m.href = 'mailto:baycitywindowcare@gmail.com?subject=' + encodeURIComponent('Window cleaning quote' + (Q.sub ? ', ' + Q.sub : '')) + '&body=' + encodeURIComponent(text()));
+    $('#q-pans').hidden = !Q.pool; if (Q.beds && Q.name && Q.sub && mailOk()) err.textContent = '';
+    $('#r-sms').href = 'sms:0419460386?&body=' + encodeURIComponent(text()); $$('.j-mail').forEach(m => m.href = 'mailto:baycitywindowcare@gmail.com?subject=' + encodeURIComponent('Window cleaning quote' + (Q.name ? ', ' + Q.name : '') + (Q.sub ? ', ' + Q.sub : '')) + '&body=' + encodeURIComponent(text()));
     try { sessionStorage.setItem('bc-quote3', JSON.stringify(Q)); } catch {} };
-  const read = () => { Q.beds = v('qb'); Q.sub = $('#q-sub').value.trim(); Q.side = v('qs'); Q.big = $('#q-big').checked; Q.pool = $('#q-pool').checked; Q.reg = $('#q-reg').checked; Q.pan = Math.max(1, +$('#q-pan').value || 1); show(); };
-  const fill = () => { $$('[name=qb]').forEach(i => i.checked = i.value === String(Q.beds)); $$('[name=qs]').forEach(i => i.checked = i.value === Q.side); $('#q-sub').value = Q.sub; $('#q-big').checked = Q.big; $('#q-pool').checked = Q.pool; $('#q-reg').checked = !!Q.reg; $('#q-pan').value = Q.pan; };
+  const read = () => { Q.beds = v('qb'); Q.sub = $('#q-sub').value.trim(); Q.name = $('#q-name').value.trim(); Q.email = $('#q-email').value.trim(); Q.side = v('qs'); Q.big = $('#q-big').checked; Q.pool = $('#q-pool').checked; Q.reg = $('#q-reg').checked; Q.pan = Math.max(1, +$('#q-pan').value || 1); show(); };
+  const fill = () => { $$('[name=qb]').forEach(i => i.checked = i.value === String(Q.beds)); $$('[name=qs]').forEach(i => i.checked = i.value === Q.side); $('#q-sub').value = Q.sub; $('#q-name').value = Q.name || ''; $('#q-email').value = Q.email || ''; $('#q-big').checked = Q.big; $('#q-pool').checked = Q.pool; $('#q-reg').checked = !!Q.reg; $('#q-pan').value = Q.pan; };
   ['input', 'change'].forEach(e => $('#qf').addEventListener(e, read));
-  $('#alt').addEventListener('toggle', () => { ScrollTrigger.refresh(); if ($('#alt').open && !calm) gsap.from('#alt .slot', { y: 16, opacity: 0, duration: .4, ease: 'power3.out' }); });
+  $('#alt').addEventListener('toggle', () => { ScrollTrigger.refresh(); if ($('#alt').open && !calm) gsap.from('#alt .snform', { y: 16, opacity: 0, duration: .4, ease: 'power3.out' }); });
   $('#qf').addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
-  $$('#r-sms,.j-mail,#r-copy').forEach(b => b.addEventListener('click', e => { const miss = !Q.beds ? ['#p-beds', $('[name=qb]'), 'Tap your bedrooms first.'] : !Q.sub ? ['#q-sub', $('#q-sub'), 'Add your suburb first.'] : null;
+  $$('#r-sms,.j-mail,#r-copy').forEach(b => b.addEventListener('click', e => { const miss = !Q.beds ? ['#p-beds', $('[name=qb]'), 'Tap your bedrooms first.'] : !Q.name ? ['#q-name', $('#q-name'), 'Add your name first.'] : !Q.sub ? ['#q-sub', $('#q-sub'), 'Add your suburb first.'] : !mailOk() ? ['#q-email', $('#q-email'), 'Check your email address.'] : null;
     if (!miss) { if (b.id === 'r-copy') navigator.clipboard.writeText(text()).then(() => { b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy the message', 2500); }).catch(() => { err.textContent = 'Copying is blocked here. Please call or email me instead.'; }); return; } e.preventDefault(); err.textContent = miss[2]; miss[1].focus(); if (!calm) gsap.fromTo(miss[0], { x: -7 }, { x: 0, duration: .6, ease: 'elastic.out(1.3,.25)' }); }));
   try { Object.assign(Q, JSON.parse(sessionStorage.getItem('bc-quote3')) || {}); } catch {}
   Q.side = ['both', 'out', 'ins'].includes(Q.side) ? Q.side : 'both'; fill();
