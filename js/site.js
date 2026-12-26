@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 window.bcTune = () => {
   if (!matchMedia('(max-width: 820px)').matches) return;
   const pen = document.createElement('canvas').getContext('2d');
-  $$('h1,h2,.big,.total strong,.pool-sum strong,.panes b,.mq span,blockquote,.next b,.est strong,.home b,.home strong,dt').forEach(el => {
+  $$('h1,h2,.big,.total strong,.pool-sum strong,.panes b,.mq span,blockquote,.next b,.est strong,.home b,.home strong,dt,.dealbar b').forEach(el => {
     if (!el.offsetParent) return;
     const st = getComputedStyle(el), want = +st.getPropertyValue('--fs'); if (!want) return;
     const t = $('.ln>span', el) || $('.w', el) || $('.n', el) || el, word = t.textContent.trim(); if (!word) return;
@@ -134,3 +134,11 @@ if (!calm) {
 }
 
 }
+
+/* Before and after slider: drag anywhere on the photo, or use the arrow keys */
+(() => { const b = document.getElementById('ba'); if (!b) return; const r = b.querySelector('input'), set = v => { v = Math.max(0, Math.min(100, v)); b.style.setProperty('--x', v + '%'); r.value = v; }; let on = false, tw;
+  const at = e => { const q = b.getBoundingClientRect(); set((e.clientX - q.left) / q.width * 100); };
+  b.addEventListener('pointerdown', e => { if (tw) tw.kill(); on = true; b.setPointerCapture(e.pointerId); at(e); }); b.addEventListener('pointermove', e => { if (on) at(e); });
+  ['pointerup', 'pointercancel'].forEach(n => b.addEventListener(n, () => { on = false; })); r.addEventListener('input', () => { if (tw) tw.kill(); set(+r.value); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) bcSeen(b.querySelector('.ba-bar svg'), () => { const o = { v: 50 }; tw = gsap.timeline({ onUpdate: () => set(o.v) }).to(o, { v: 82, duration: .7, ease: 'power2.inOut' }).to(o, { v: 22, duration: 1, ease: 'power2.inOut' }).to(o, { v: 50, duration: .7, ease: 'power2.inOut' }); });
+})();
