@@ -54,13 +54,13 @@ const quote = !$('#qf') ? {
 /* ---------- Scroll scenes for the prices page ---------- */
 const scenes = { home: () => window.bcHome(), prices: () => { if (calm) return;
   gsap.from('#v-prices .ph1,#v-prices .street .lead', { y: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', delay: .25 });
-  $$('.home').forEach(h => { const n = $('.n', h), v = +n.textContent, o = { v: 0 }, t = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 92%', once: true }, delay: .15 });
-    t.from($('svg', h), { scaleX: .15, scaleY: .5, opacity: 0, transformOrigin: '0% 100%', duration: .8, ease: 'back.out(1.4)' }).from($$('.wn', h), { opacity: 0, y: 12, duration: .3, stagger: .07 }, .35).to(o, { v, duration: .8, ease: 'power3.out', onUpdate: () => n.textContent = Math.round(o.v) }, .1); });
+  $$('.home').forEach(h => bcSeen(h, () => { const n = $('.n', h), v = +n.textContent, o = { v: 0 }, t = gsap.timeline();
+    t.from($('svg', h), { scaleX: .15, scaleY: .5, opacity: 0, transformOrigin: '0% 100%', duration: .8, ease: 'back.out(1.4)' }).from($$('.wn', h), { opacity: 0, y: 12, duration: .3, stagger: .07 }, .35).to(o, { v, duration: .8, ease: 'power3.out', onUpdate: () => n.textContent = Math.round(o.v) }, .1); }));
   gsap.from('#fence', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '#pool', start: 'top 60%', end: 'bottom bottom', scrub: .5 } });
-  $$('.lists li').forEach((l, i) => gsap.from(l, { x: -30, opacity: 0, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: l, start: 'top 90%', once: true } }));
-  $$('#v-prices h2,#v-prices blockquote').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+  $$('.lists li').forEach(l => bcSeen(l, () => gsap.from(l, { x: -30, opacity: 0, duration: .5, ease: 'power3.out' })));
+  $$('#v-prices h2,#v-prices blockquote').forEach(h => bcSeen(h, () => gsap.from(h, { y: 50, opacity: 0, duration: .8, ease: 'power3.out' })));
 }, quote: () => { if (calm) return; gsap.from('#v-quote .q-head>*', { y: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', delay: .25 }); gsap.from('.q-pic', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', delay: .3 });
-  $$('.next li,#v-quote .next h2,#v-quote blockquote').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } })); } };
+  $$('.next li,#v-quote .next h2,#v-quote blockquote').forEach(h => bcSeen(h, () => gsap.from(h, { y: 50, opacity: 0, duration: .8, ease: 'power3.out' }))); } };
 
 /* ---------- Start this page ---------- */
 {

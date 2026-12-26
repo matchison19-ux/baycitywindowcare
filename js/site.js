@@ -1,3 +1,5 @@
+/* Run fn once when el first comes on screen. Nothing is hidden beforehand, so text can never get stuck invisible. */
+window.bcSeen = (el, fn) => { if (!el || !window.IntersectionObserver) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(el); } }); io.observe(el); };
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,9 +101,9 @@ if (!calm) {
   gsap.fromTo('.ph img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#how', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   // headings rise in
-  $$('.price h2,.meet h2,.rev h2,.inc h2,.faq h2,.end h2').forEach(h => gsap.from(h, { y: 60, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
-  gsap.from('.meet-copy p,.meet-copy dl div', { y: 30, opacity: 0, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: '.meet-copy', start: 'top 70%', once: true } });
-  gsap.from('.rail figure', { x: 160, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.rail', start: 'top 82%', once: true } });
+  $$('.price h2,.meet h2,.rev h2,.inc h2,.faq h2,.end h2').forEach(h => bcSeen(h, () => gsap.from(h, { y: 60, opacity: 0, duration: .9, ease: 'power3.out' })));
+  bcSeen($('.meet-copy'), () => gsap.from('.meet-copy p,.meet-copy dl div', { y: 30, opacity: 0, duration: .7, stagger: .09, ease: 'power3.out' }));
+  bcSeen($('.rail'), () => gsap.from('.rail figure', { x: 160, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out' }));
   gsap.fromTo('.glint', { left: '-50%' }, { left: '130%', duration: 1.3, ease: 'power2.inOut', scrollTrigger: { trigger: '#frame', start: 'top 55%', once: true } });
   gsap.from('.pic img', { scale: 1.18, ease: 'none', scrollTrigger: { trigger: '#frame', start: 'top bottom', end: 'bottom 40%', scrub: true } });
   gsap.fromTo('.end-img img', { yPercent: -13 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true } });
